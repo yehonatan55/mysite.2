@@ -1,1 +1,1569 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אפוס מוטורס — גלריית רכבי ספורט יוקרתית</title>
+  <!-- טעינת Tailwind CSS וגופני עברית (Heebo ו-Rubik) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'Rubik', 'sans-serif'],
+            display: ['Rubik', 'Heebo', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090b0f',
+            charcoal: '#11151c',
+            steel: '#181e28',
+            crimson: '#e11d48',
+            amberforge: '#f59e0b',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* עיצוב מותאם אישית לאסתטיקה מוטורית יוקרתית במצב כהה */
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Heebo', 'Rubik', sans-serif;
+      background-color: #090b0f;
+      color: #f3f4f6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 85% 5%, rgba(225, 29, 72, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 25%, rgba(245, 158, 11, 0.08), transparent 38%),
+        linear-gradient(to bottom, #090b0f, #0d1017 50%, #080a0e);
+    }
+
+    /* רשת עדינה ברקע לתחושת הנדסה ודיוק */
+    .carbon-grid {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* כרטיס זכוכית מטאלי */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(24, 30, 40, 0.88) 0%, rgba(13, 17, 23, 0.95) 100%);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(225, 29, 72, 0.45);
+      box-shadow: 0 26px 55px -15px rgba(225, 29, 72, 0.18), 0 18px 36px -12px rgba(0, 0, 0, 0.85);
+    }
+
+    /* סרגל גלילה מעוצב */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0e14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27303f;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e11d48;
+    }
+
+    /* הנפשה עדינה להופעת מודאלים */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-animate {
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* אנימציית סיבוב גלגל עדינה בבחירת צבע או בדיקת רכב */
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .car-stage-float {
+      animation: subtleFloat 4.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="carbon-grid min-h-screen flex flex-col selection:bg-rose-600 selection:text-white">
+
+  <!-- כותרת עליונה וניווט ראשי -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- לוגו המותג -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-rose-600 via-rose-700 to-amber-500 p-[1px] shadow-lg shadow-rose-950/60">
+          <div class="w-full h-full rounded-[11px] bg-obsidian flex items-center justify-center">
+            <svg class="w-6 h-6 text-rose-500 group-hover:text-amber-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 14h2l2.5-5h9l2.5 5H21v4h-2a2.5 2.5 0 0 1-5 0h-4a2.5 2.5 0 0 1-5 0H3v-4z" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="7.5" cy="18" r="1.5"/>
+              <circle cx="16.5" cy="18" r="1.5"/>
+              <path d="M5 9l2-3h10l2 3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">אפוס מוטורס</span>
+            <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30">
+              PERFORMANCE LAB
+            </span>
+          </div>
+          <p class="text-xs text-gray-400 hidden sm:block">אוסף מכוניות העל והספורט הנבחרות בעולם</p>
+        </div>
+      </a>
+
+      <!-- כפתור פתיחת השוואה מהירה וקישורים -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <button
+          id="openCompareBtn"
+          type="button"
+          class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-steel hover:bg-white/10 text-sm font-semibold text-gray-100 border border-white/10 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>השוואת רכבים</span>
+          <span
+            id="compareCountBadge"
+            class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-extrabold bg-rose-600 text-white shadow"
+          >0</span>
+        </button>
+
+        <a
+          href="#showcase-section"
+          class="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-rose-600 to-rose-500 hover:from-rose-500 hover:to-amber-500 text-white text-sm font-bold shadow-lg shadow-rose-900/40 transition"
+        >
+          <span>לכל הדגמים</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- אזור פתיחה מרשים (Hero) -->
+  <section id="top" class="relative pt-8 pb-10 sm:pt-12 sm:pb-14 border-b border-white/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- טקסט פתיחה וקריאה לפעולה -->
+        <div class="lg:col-span-7 space-y-5 text-right">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/25 text-amber-300 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>8 מכונות ביצועים אייקוניות • איורים וקטוריים מדויקים</span>
+          </div>
+
+          <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.15] text-white">
+            כשהנדסת מסלול פוגשת
+            <span class="block bg-gradient-to-l from-rose-500 via-rose-400 to-amber-400 bg-clip-text text-transparent">
+              אדרנלין צרוף ללא פשרות
+            </span>
+          </h1>
+
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            חקרו אוסף מובחר של רכבי ספורט והייפר-קארס מהשורה הראשונה. סננו לפי ארכיטקטורת מנוע, השוו נתוני תאוצה וכוח סוס זה מול זה, החליפו גווני צבע יוקרתיים ותאמו נסיעת מבחן או ייעוץ אישי.
+          </p>
+
+          <!-- נתוני מפתח מהירים -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-2 max-w-xl">
+            <div class="rounded-2xl bg-charcoal/90 border border-white/10 p-3 sm:p-4">
+              <div class="text-xl sm:text-2xl font-black text-white">עד 1,914</div>
+              <div class="text-xs sm:text-sm text-gray-400">כוח סוס מקסימלי</div>
+            </div>
+            <div class="rounded-2xl bg-charcoal/90 border border-white/10 p-3 sm:p-4">
+              <div class="text-xl sm:text-2xl font-black text-rose-400">1.85 שנ׳</div>
+              <div class="text-xs sm:text-sm text-gray-400">0–100 קמ״ש מהיר ביותר</div>
+            </div>
+            <div class="rounded-2xl bg-charcoal/90 border border-white/10 p-3 sm:p-4">
+              <div class="text-xl sm:text-2xl font-black text-amber-400">8 דגמים</div>
+              <div class="text-xs sm:text-sm text-gray-400">קלאסיים, מרכזיים וחשמליים</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- תצוגה מרכזית אינטראקטיבית של רכב נבחר ב-Hero -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-gradient-to-b from-steel/95 to-charcoal border border-white/10 p-5 sm:p-6 shadow-2xl relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-400">רכב פתיחה נבחר</span>
+                <h2 id="heroCarTitle" class="font-display font-extrabold text-xl sm:text-2xl text-white">Porsche 911 GT3</h2>
+              </div>
+              <button
+                id="heroInspectBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-600 text-xs sm:text-sm font-bold text-white transition cursor-pointer"
+              >
+                עיון מעמיק
+              </button>
+            </div>
+
+            <div id="heroCarSvgContainer" class="w-full h-48 sm:h-56 flex items-center justify-center car-stage-float my-1">
+              <!-- מוזרק דינמית באמצעות JavaScript -->
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs sm:text-sm text-gray-300">
+              <span id="heroCarSpec">510 כ״ס • 0–100 ב-3.4 שנ׳</span>
+              <span id="heroCarPrice" class="font-bold text-amber-400">₪1,480,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- סרגל סינון, חיפוש ומיון -->
+  <section id="showcase-section" class="py-6 sm:py-8 sticky top-16 sm:top-20 z-30 bg-obsidian/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <!-- שורת קטגוריות -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="סינון לפי קטגוריית רכב">
+        <button type="button" data-category="הכל" class="category-pill active shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-rose-600 text-white shadow-md shadow-rose-950/60">
+          הכל (8)
+        </button>
+        <button type="button" data-category="קופה קלאסית" class="category-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-steel text-gray-300 hover:bg-white/10 hover:text-white border border-white/10">
+          קופה קלאסית
+        </button>
+        <button type="button" data-category="מנוע מרכזי" class="category-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-steel text-gray-300 hover:bg-white/10 hover:text-white border border-white/10">
+          מנוע מרכזי
+        </button>
+        <button type="button" data-category="היברידי וחשמלי" class="category-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-steel text-gray-300 hover:bg-white/10 hover:text-white border border-white/10">
+          היברידי וחשמלי
+        </button>
+        <button type="button" data-category="מסלול וקצה" class="category-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-steel text-gray-300 hover:bg-white/10 hover:text-white border border-white/10">
+          מסלול וקצה
+        </button>
+      </div>
+
+      <!-- שורת חיפוש חופשי ומיון -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <!-- שדה חיפוש -->
+        <div class="relative flex-1 max-w-md">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="חיפוש לפי דגם או יצרן (למשל: פרארי, 911, רימאק, ניסאן)..."
+            class="w-full bg-steel/90 text-white placeholder-gray-400 rounded-xl pr-10 pl-10 py-2.5 text-sm border border-white/10 focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 transition"
+          />
+          <svg class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35" stroke-linecap="round"/>
+          </svg>
+          <button
+            id="clearSearchBtn"
+            type="button"
+            title="נקה חיפוש"
+            class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-xs font-bold px-1.5 py-0.5 rounded bg-white/5 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- מיון וסטטיסטיקת תוצאות -->
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+          <span id="resultsCounter" class="text-xs sm:text-sm text-gray-400 font-medium">מציג 8 רכבים</span>
+
+          <div class="flex items-center gap-2">
+            <label for="sortSelect" class="text-xs sm:text-sm text-gray-400 shrink-0">מיון לפי:</label>
+            <select
+              id="sortSelect"
+              class="bg-steel text-white text-sm font-semibold rounded-xl px-3.5 py-2.5 border border-white/10 focus:outline-none focus:border-amber-400 cursor-pointer"
+            >
+              <option value="hp-desc">כוח סוס (גבוה לנמוך)</option>
+              <option value="accel-asc">0–100 קמ״ש (המהיר ביותר)</option>
+              <option value="price-desc">מחיר משוער (גבוה לנמוך)</option>
+              <option value="price-asc">מחיר משוער (נמוך לגבוה)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- גריד תצוגת רכבי הספורט -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div id="carsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7">
+      <!-- הכרטיסים נוצרים דינמית באמצעות JavaScript -->
+    </div>
+
+    <!-- מצב ריק כאשר אין תוצאות חיפוש/סינון -->
+    <div id="emptyState" class="hidden rounded-3xl bg-charcoal/90 border border-white/10 p-10 sm:p-14 text-center max-w-xl mx-auto my-8 space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="font-display font-bold text-xl text-white">לא נמצאו רכבים התואמים את הסינון</h3>
+      <p class="text-sm text-gray-400">נסו לשנות את מילת החיפוש או לעבור לקטגוריית „הכל“ כדי לצפות בכל 8 הדגמים.</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold transition cursor-pointer"
+      >
+        איפוס מסננים
+      </button>
+    </div>
+  </main>
+
+  <!-- סרגל השוואה צף בתחתית המסך כאשר נבחרו רכבים -->
+  <div
+    id="floatingCompareBar"
+    class="hidden fixed bottom-4 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[92%] max-w-3xl z-40 rounded-2xl bg-steel/95 backdrop-blur-xl border border-amber-400/35 shadow-2xl shadow-black/80 px-4 py-3 flex items-center justify-between gap-3"
+  >
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0 font-extrabold text-sm" id="floatingBarCount">
+        0
+      </div>
+      <div class="truncate">
+        <div class="text-xs sm:text-sm font-bold text-white truncate" id="floatingBarNames">נבחרו רכבים להשוואה</div>
+        <div class="text-[11px] text-gray-400">ניתן להשוות עד 3 רכבים במקביל</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        id="clearCompareBtn"
+        type="button"
+        class="px-3 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white hover:bg-white/10 transition cursor-pointer"
+      >
+        נקה
+      </button>
+      <button
+        id="floatingCompareOpenBtn"
+        type="button"
+        class="px-4 py-2 rounded-xl bg-gradient-to-l from-amber-500 to-rose-600 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold shadow transition cursor-pointer"
+      >
+        השווה כעת
+      </button>
+    </div>
+  </div>
+
+  <!-- פוטר אלגנטי -->
+  <footer class="border-t border-white/10 bg-obsidian/95 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div>
+        <span class="font-display font-bold text-base text-white">אפוס מוטורס</span>
+        <span class="text-gray-500 text-xs sm:text-sm mx-2">•</span>
+        <span class="text-xs sm:text-sm text-gray-400">גלריית רכבי ספורט אינטראקטיבית • כל האיורים מיוצרים בזמן אמת ב-SVG</span>
+      </div>
+      <div class="text-xs text-gray-500">
+        המחירים והנתונים המוצגים הינם לצורכי תצוגה והמחשה בלבד.
+      </div>
+    </div>
+  </footer>
+
+  <!-- מודאל עיון מעמיק ברכב, החלפת צבע, טלמטריה וטופס נסיעת מבחן -->
+  <div
+    id="detailModal"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalCarTitle"
+  >
+    <div id="detailModalBox" class="modal-animate w-full max-w-4xl rounded-3xl bg-charcoal border border-white/15 shadow-2xl overflow-hidden my-auto">
+      <!-- כותרת מודאל -->
+      <div class="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-white/10 bg-steel/60">
+        <div>
+          <span id="modalCarCategory" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30">
+            קטגוריה
+          </span>
+          <h2 id="modalCarTitle" class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1">שם הדגם</h2>
+        </div>
+        <button
+          id="closeDetailModalBtn"
+          type="button"
+          aria-label="סגור חלון"
+          class="w-10 h-10 rounded-xl bg-white/5 hover:bg-rose-600 text-gray-300 hover:text-white flex items-center justify-center font-bold transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- גוף המודאל -->
+      <div class="p-5 sm:p-7 space-y-6 max-h-[82vh] overflow-y-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- תצוגת SVG גדולה + בורר גוון צבע -->
+          <div class="lg:col-span-7 rounded-2xl bg-gradient-to-b from-steel to-obsidian border border-white/10 p-4 sm:p-5">
+            <div id="modalCarSvgContainer" class="w-full h-52 sm:h-64 flex items-center justify-center car-stage-float">
+              <!-- מוזרק דינמית -->
+            </div>
+
+            <!-- בורר צבעי מרכב אינטראקטיבי -->
+            <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-gray-400">גימור צבע מרכב:</div>
+                <div id="modalActiveColorName" class="text-sm font-bold text-white">צבע נבחר</div>
+              </div>
+              <div id="modalColorSwatches" class="flex items-center gap-2.5">
+                <!-- כפתורי צבע מוזרקים דינמית -->
+              </div>
+            </div>
+          </div>
+
+          <!-- תיאור ונתונים טכניים עיקריים -->
+          <div class="lg:col-span-5 space-y-4">
+            <p id="modalCarDescription" class="text-sm sm:text-base text-gray-300 leading-relaxed"></p>
+
+            <div class="grid grid-cols-2 gap-2.5 text-sm">
+              <div class="rounded-xl bg-steel/80 border border-white/10 p-3">
+                <div class="text-xs text-gray-400">כוח סוס</div>
+                <div id="modalSpecHp" class="font-extrabold text-white text-base mt-0.5"></div>
+              </div>
+              <div class="rounded-xl bg-steel/80 border border-white/10 p-3">
+                <div class="text-xs text-gray-400">0–100 קמ״ש</div>
+                <div id="modalSpecAccel" class="font-extrabold text-rose-400 text-base mt-0.5"></div>
+              </div>
+              <div class="rounded-xl bg-steel/80 border border-white/10 p-3">
+                <div class="text-xs text-gray-400">מהירות מרבית</div>
+                <div id="modalSpecTopSpeed" class="font-extrabold text-white text-base mt-0.5"></div>
+              </div>
+              <div class="rounded-xl bg-steel/80 border border-white/10 p-3">
+                <div class="text-xs text-gray-400">הנעה</div>
+                <div id="modalSpecDrivetrain" class="font-extrabold text-amber-400 text-base mt-0.5"></div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-gradient-to-l from-amber-500/15 to-rose-500/10 border border-amber-400/25 p-3.5 flex items-center justify-between">
+              <span class="text-xs sm:text-sm text-gray-300 font-medium">מחיר משוער</span>
+              <span id="modalSpecPrice" class="font-display font-black text-lg sm:text-xl text-amber-400"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- סרגלי טלמטריה וביצועים -->
+        <div class="rounded-2xl bg-steel/60 border border-white/10 p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base sm:text-lg text-white">מדדי טלמטריה וביצועים</h3>
+            <span class="text-xs text-gray-400">השוואה יחסית לקטגוריית הספורט</span>
+          </div>
+
+          <div id="telemetryBars" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- סרגלי התקדמות מוזרקים דינמית -->
+          </div>
+        </div>
+
+        <!-- טופס בקשת נסיעת מבחן / התעניינות -->
+        <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white">תיאום נסיעת מבחן או ייעוץ פרטי</h3>
+              <p class="text-xs sm:text-sm text-gray-400">השאירו פרטים ונציג מוטורי יחזור אליכם לתיאום חוויה אישית.</p>
+            </div>
+          </div>
+
+          <form id="testDriveForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" novalidate>
+            <div>
+              <label for="tdName" class="block text-xs font-semibold text-gray-300 mb-1">שם מלא *</label>
+              <input
+                id="tdName"
+                type="text"
+                required
+                placeholder="למשל: דניאל כהן"
+                class="w-full rounded-xl bg-steel border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500"
+              />
+            </div>
+
+            <div>
+              <label for="tdPhone" class="block text-xs font-semibold text-gray-300 mb-1">טלפון נייד *</label>
+              <input
+                id="tdPhone"
+                type="tel"
+                required
+                placeholder="050-0000000"
+                class="w-full rounded-xl bg-steel border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500"
+              />
+            </div>
+
+            <div>
+              <label for="tdCity" class="block text-xs font-semibold text-gray-300 mb-1">עיר מגורים</label>
+              <input
+                id="tdCity"
+                type="text"
+                placeholder="חולון / תל אביב / הרצליה"
+                class="w-full rounded-xl bg-steel border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500"
+              />
+            </div>
+
+            <div>
+              <label for="tdDate" class="block text-xs font-semibold text-gray-300 mb-1">מועד מועדף</label>
+              <input
+                id="tdDate"
+                type="date"
+                class="w-full rounded-xl bg-steel border border-white/10 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-rose-500"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="tdNotes" class="block text-xs font-semibold text-gray-300 mb-1">הערות או העדפות אבזור</label>
+              <textarea
+                id="tdNotes"
+                rows="2"
+                placeholder="ציינו אם מעניינת אתכם חבילת מסלול, טרייד-אין או פרטים נוספים..."
+                class="w-full rounded-xl bg-steel border border-white/10 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-rose-500"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <div id="testDriveFeedback" class="hidden text-xs sm:text-sm font-semibold rounded-xl px-3.5 py-2"></div>
+              <button
+                type="submit"
+                class="sm:mr-auto px-6 py-2.5 rounded-xl bg-gradient-to-l from-rose-600 to-rose-500 hover:from-rose-500 hover:to-amber-500 text-white text-sm font-extrabold shadow-lg shadow-rose-950/50 transition cursor-pointer"
+              >
+                שליחת בקשה לנסיעת מבחן
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- מודאל / מגירת השוואה צד-לצד -->
+  <div
+    id="compareModal"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="compareModalTitle"
+  >
+    <div class="modal-animate w-full max-w-6xl rounded-3xl bg-charcoal border border-white/15 shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-white/10 bg-steel/60">
+        <div>
+          <h2 id="compareModalTitle" class="font-display font-extrabold text-xl sm:text-2xl text-white">השוואת רכבי ספורט צד-לצד</h2>
+          <p class="text-xs sm:text-sm text-gray-400">השוואה ישירה של נתוני ביצועים, הנעה ומחיר משוער</p>
+        </div>
+        <button
+          id="closeCompareModalBtn"
+          type="button"
+          aria-label="סגור חלון השוואה"
+          class="w-10 h-10 rounded-xl bg-white/5 hover:bg-rose-600 text-gray-300 hover:text-white flex items-center justify-center font-bold transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="compareModalBody" class="p-5 sm:p-7 max-h-[82vh] overflow-y-auto">
+        <!-- תוכן ההשוואה מוזרק דינמית -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * אפוס מוטורס — מנוע נתונים, איורים וקטוריים ואינטראקציה מלאה בעברית (RTL)
+     */
+
+    // מסד הנתונים של 8 רכבי הספורט האייקוניים
+    const SPORTS_CARS = [
+      {
+        id: 'porsche-911-gt3',
+        brand: 'Porsche',
+        model: '911 GT3',
+        nameHe: 'פורשה 911 GT3',
+        category: 'מסלול וקצה',
+        hp: 510,
+        accelSec: 3.4,
+        topSpeed: 318,
+        drivetrain: 'הנעה אחורית (RWD)',
+        priceIls: 1480000,
+        colors: [
+          { name: 'אפור שארק מטאלי', hex: '#64748b', accent: '#f59e0b' },
+          { name: 'אדום גארדס קלאסי', hex: '#dc2626', accent: '#fbbf24' },
+          { name: 'צהוב מרוצים', hex: '#eab308', accent: '#111827' }
+        ],
+        defaultColorIndex: 0,
+        silhouette: 'gt3',
+        description:
+          'מכונת מסלול טהורה עם מנוע בוקסר 4.0 ליטר אטמוספירי המגיע ל-9,000 סל״ד, מתלי עצמות עצה כפולות בהשראת מכוניות מרוץ וכנף אחורית בתצורת צוואר ברבור.',
+        telemetry: { power: 78, handling: 98, aero: 95, tech: 86 }
+      },
+      {
+        id: 'ferrari-296-gtb',
+        brand: 'Ferrari',
+        model: '296 GTB',
+        nameHe: 'פרארי 296 GTB',
+        category: 'היברידי וחשמלי',
+        hp: 830,
+        accelSec: 2.9,
+        topSpeed: 330,
+        drivetrain: 'הנעה אחורית היברידית',
+        priceIls: 2150000,
+        colors: [
+          { name: 'רוסו קורסה פרארי', hex: '#e11d48', accent: '#fde047' },
+          { name: 'ג׳אלו מודנה', hex: '#facc15', accent: '#18181b' },
+          { name: 'שחור דייטונה', hex: '#1f2937', accent: '#ef4444' }
+        ],
+        defaultColorIndex: 0,
+        silhouette: 'mid-engine',
+        description:
+          'הדור החדש של מכוניות הספורט המרכזיות מבית פרארי: מנוע V6 טווין-טורבו בשילוב מנוע חשמלי ל-830 כ״ס ותגובת מצערת מיידית של „פיקולו וו-12“.',
+        telemetry: { power: 91, handling: 94, aero: 90, tech: 93 }
+      },
+      {
+        id: 'lamborghini-revuelto',
+        brand: 'Lamborghini',
+        model: 'Revuelto',
+        nameHe: 'למבורגיני רוולטו',
+        category: 'מנוע מרכזי',
+        hp: 1015,
+        accelSec: 2.5,
+        topSpeed: 350,
+        drivetrain: 'הנעה כפולה היברידית (AWD)',
+        priceIls: 3100000,
+        colors: [
+          { name: 'כתום ארנצ׳יו אפוסיס', hex: '#f97316', accent: '#111827' },
+          { name: 'ירוק ורדה מנטיס', hex: '#10b981', accent: '#f8fafc' },
+          { name: 'לבן מונוסרו', hex: '#e2e8f0', accent: '#f97316' }
+        ],
+        defaultColorIndex: 0,
+        silhouette: 'lambo',
+        description:
+          'מכונית העל ההיברידית הראשונה של למבורגיני עם מנוע V12 חדשני ושלושה מנועים חשמליים, שלדת קרבון מלאה, הנעה כפולה וזוויות חדות שמכתיבות נוכחות בלתי נשכחת.',
+        telemetry: { power: 96, handling: 92, aero: 96, tech: 95 }
+      },
+      {
+        id: 'nissan-gt-r-nismo',
+        brand: 'Nissan',
+        model: 'GT-R NISMO',
+        nameHe: 'ניסאן GT-R ניסמו',
+        category: 'מסלול וקצה',
+        hp: 600,
+        accelSec: 2.8,
+        topSpeed: 330,
+        drivetrain: 'הנעה כפולה (ATTESA E-TS)',
+        priceIls: 1290000,
+        colors: [
+          { name: 'לבן פרל ניסמו', hex: '#f1f5f9', accent: '#e11d48' },
+          { name: 'אדום סוליד קרימסון', hex: '#b91c1c', accent: '#111827' },
+          { name: 'אפור גאן מטאל', hex: '#475569', accent: '#ef4444' }
+        ],
+        defaultColorIndex: 0,
+        silhouette: 'gtr',
+        description:
+          '„גודזילה“ המודרנית בכיול NISMO: מנוע V6 3.8 ליטר בעבודת יד עם מגדשי טורבו בהשראת מרוצי GT3, מערכת הנעה כפולה חכמה ואיזון דינמי במהירויות גבוהות.',
+        telemetry: { power: 84, handling: 91, aero: 92, tech: 88 }
+      },
+      {
+        id: 'aston-martin-vantage',
+        brand: 'Aston Martin',
+        model: 'Vantage',
+        nameHe: 'אסטון מרטין ונטג׳',
+        category: 'קופה קלאסית',
+        hp: 665,
+        accelSec: 3.4,
+        topSpeed: 325,
+        drivetrain: 'הנעה אחורית (RWD)',
+        priceIls: 1590000,
+        colors: [
+          { name: 'ירוק מרוצים בריטי', hex: '#047857', accent: '#eab308' },
+          { name: 'כסוף קסנון מטאלי', hex: '#94a3b8', accent: '#e11d48' },
+          { name: 'כחול אולטראמארין', hex: '#2563eb', accent: '#f8fafc' }
+        ],
+        defaultColorIndex: 0,
+        silhouette: 'gt-coupe',
+        description:
+          'גראן טוריסמו ספורטיבי המשלב אלגנטיות בריטית קלאסית עם מנוע V8 טווין-טורבו עוצמתי של 665 כ״ס, דיפרנציאל מוגבל החלקה אלקטרוני ותא נוסעים מעור בעבודת יד.',
+        telemetry: { power: 87, handling: 89, aero: 84, tech: 88 }
+      },
+      {
+        id: 'chevrolet-corvette-z06',
+        brand: 'Chevrolet',
+        model: 'Corvette Z06',
+        nameHe: 'שברולט קורבט Z06',
+        category: 'מנוע מרכזי',
+        hp: 670,
+        accelSec: 2.6,
+        topSpeed: 314,
+        drivetrain: 'הנעה אחורית (RWD)',
+        priceIls: 1120000,
+        colors: [
+          { name: 'צהוב אקסלרטור', hex: '#eab308', accent: '#111827' },
+          { name: 'אדום טורץ׳', hex: '#dc2626', accent: '#f8fafc' },
+          { name: 'כחול ריפטיד', hex: '#0284c7', accent: '#fbbf24' }
+        ],
+        defaultColorIndex: 0,
+        silhouette: 'corvette',
+        description:
+          'קורבט מנוע מרכזי עם מנוע LT6 V8 בעל גל ארכובה שטוח (Flat-Plane Crank) המטפס ל-8,600 סל״ד ומספק פסקול וביצועי מסלול אמריקאיים עוצרי נשימה.',
+        telemetry: { power: 88, handling: 92, aero: 90, tech: 85 }
+      },
+      {
+        id: 'bmw-m4-csl',
+        brand: 'BMW',
+        model: 'M4 CSL',
+        nameHe: 'ב.מ.וו M4 CSL',
+        category: 'קופה קלאסית',
+        hp: 550,
+        accelSec: 3.6,
+        topSpeed: 307,
+        drivetrain: 'הנעה אחורית (RWD)',
+        priceIls: 1340000,
+        colors: [
+          { name: 'אפור ברוקלין מטאלי', hex: '#6b7280', accent: '#ef4444' },
+          { name: 'שחור ספיר מטאלי', hex: '#111827', accent: '#dc2626' },
+          { name: 'לבן אלפיני', hex: '#f8fafc', accent: '#e11d48' }
+        ],
+        defaultColorIndex: 0,
+        silhouette: 'gt-coupe',
+        description:
+          'מהדורה קלילה ומושחזת (Competition, Sport, Lightweight) עם חיסכון משקל משמעותי באמצעות קרבון, מנוע טורבו שישה צילינדרים בטור וכיול מתלים ייעודי לנורבורגרינג.',
+        telemetry: { power: 81, handling: 91, aero: 86, tech: 87 }
+      },
+      {
+        id: 'rimac-nevera',
+        brand: 'Rimac',
+        model: 'Nevera',
+        nameHe: 'רימאק נברה',
+        category: 'היברידי וחשמלי',
+        hp: 1914,
+        accelSec: 1.85,
+        topSpeed: 412,
+        drivetrain: 'הנעה כפולה 4 מנועים (AWD)',
+        priceIls: 8400000,
+        colors: [
+          { name: 'כחול היפר-כחול מטאלי', hex: '#1d4ed8', accent: '#38bdf8' },
+          { name: 'כסוף קרבון חשוף', hex: '#9ca3af', accent: '#f59e0b' },
+          { name: 'אדום קרואטיה', hex: '#e11d48', accent: '#f8fafc' }
+        ],
+        defaultColorIndex: 0,
+        silhouette: 'hyper-ev',
+        description:
+          'הייפר-קאר חשמלית מלאה עם ארבעה מנועים עצמאיים, וקטוריזציית מומנט בקצב של למעלה מ-100 פעמים בשנייה, תאוצה שמרסקת שיאים ומהירות מרבית של 412 קמ״ש.',
+        telemetry: { power: 100, handling: 95, aero: 97, tech: 100 }
+      }
+    ];
+
+    // מצב האפליקציה (State)
+    const state = {
+      category: 'הכל',
+      search: '',
+      sortBy: 'hp-desc',
+      compareIds: ['porsche-911-gt3', 'ferrari-296-gtb'],
+      activeModalCarId: null,
+      activeModalColorIndex: 0,
+      heroCarIndex: 0,
+      carColorSelections: {} // מיפוי carId -> colorIndex לכרטיסים
+    };
+
+    // אתחול בחירת הצבע הבסיסית לכל רכב
+    SPORTS_CARS.forEach((car) => {
+      state.carColorSelections[car.id] = car.defaultColorIndex;
+    });
+
+    /**
+     * מחולל איורי SVG וקטוריים מפורטים ומובחנים לכל רכב ספורט
+     * כוללים צללית ייחודית, פנסים, גריל, חישוקים/גלגלים, ספוילר וגימור צבע דינמי.
+     */
+    function renderCarSVG(car, colorIndex = 0, uniqueSuffix = 'card') {
+      const palette = car.colors[colorIndex] || car.colors[0];
+      const bodyColor = palette.hex;
+      const accentColor = palette.accent;
+      const gradId = `paintGrad-${car.id}-${uniqueSuffix}-${colorIndex}`;
+      const glassId = `glassGrad-${car.id}-${uniqueSuffix}`;
+      const rimId = `rimGrad-${car.id}-${uniqueSuffix}`;
+
+      // התאמת כנף אחורית, פגושים וחזית לפי סוג הצללית של הרכב
+      const hasSwanWing = car.silhouette === 'gt3' || car.silhouette === 'gtr';
+      const hasActiveAero = car.silhouette === 'lambo' || car.silhouette === 'hyper-ev' || car.silhouette === 'corvette';
+      const isEv = car.silhouette === 'hyper-ev';
+
+      return `
+        <svg viewBox="0 0 420 175" class="w-full h-full max-h-56 select-none overflow-visible" role="img" aria-label="איור ${car.nameHe}">
+          <defs>
+            <!-- גרדיאנט צבע מרכב מטאלי עם ברק -->
+            <linearGradient id="${gradId}" x1="0%" y1="15%" x2="100%" y2="85%">
+              <stop offset="0%" stop-color="${bodyColor}" stop-opacity="1" />
+              <stop offset="52%" stop-color="${bodyColor}" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#0b0e14" stop-opacity="0.88" />
+            </linearGradient>
+
+            <!-- גרדיאנט חלונות וקוקפיט כהה -->
+            <linearGradient id="${glassId}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+              <stop offset="45%" stop-color="#0f172a" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#020617" stop-opacity="0.98" />
+            </linearGradient>
+
+            <!-- גרדיאנט חישוקים -->
+            <radialGradient id="${rimId}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="68%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#020617" />
+            </radialGradient>
+          </defs>
+
+          <!-- צל רך מתחת לרכב על הכביש -->
+          <ellipse cx="212" cy="148" rx="168" ry="12" fill="rgba(0,0,0,0.65)" />
+          <line x1="28" y1="149" x2="392" y2="149" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+
+          ${hasSwanWing ? `
+            <!-- כנף מסלול אחורית ועמודי תמיכה -->
+            <rect x="336" y="64" width="6" height="28" fill="#1e293b" rx="1" />
+            <path d="M 318 61 Q 345 57 372 64 L 368 70 Q 344 65 316 67 Z" fill="${bodyColor}" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" />
+            <line x1="319" y1="62" x2="371" y2="65" stroke="${accentColor}" stroke-width="1.4" opacity="0.85" />
+          ` : ''}
+
+          ${hasActiveAero ? `
+            <!-- דיפיוזר / ספוילר אחורי משולב -->
+            <path d="M 332 94 L 366 91 L 363 102 L 330 103 Z" fill="#0f172a" stroke="${accentColor}" stroke-width="1" opacity="0.9" />
+          ` : ''}
+
+          <!-- גוף המרכב הראשי (מותאם לפי אופי הדגם) -->
+          ${renderBodyShape(car, gradId, accentColor)}
+
+          <!-- קוקפיט וחלונות כהים -->
+          ${renderCabinGlass(car, glassId)}
+
+          <!-- פנס קדמי (שמאל באיור) ופנס אחורי (ימין באיור) -->
+          ${renderHeadAndTailLights(car, accentColor, isEv)}
+
+          <!-- כונסי אוויר וחצאיות צד -->
+          <path d="M 145 124 L 278 124 L 274 130 L 148 130 Z" fill="#090b0f" opacity="0.85" />
+          <path d="M 192 104 L 228 102 L 224 111 L 188 112 Z" fill="rgba(0,0,0,0.35)" />
+
+          <!-- גלגל קדמי -->
+          ${renderWheel(106, 128, 30, rimId, accentColor)}
+
+          <!-- גלגל אחורי -->
+          ${renderWheel(312, 128, 31, rimId, accentColor)}
+        </svg>
+      `;
+    }
+
+    // צורת גוף מובחנת לכל סגנון רכב
+    function renderBodyShape(car, gradId, accentColor) {
+      switch (car.silhouette) {
+        case 'gt3':
+          return `
+            <path
+              d="M 44 123 L 52 106 L 98 95 L 154 74 L 218 68 L 284 79 L 348 93 L 374 103 L 376 125 L 343 127 C 340 93 284 93 281 127 L 137 127 C 134 93 78 93 75 127 Z"
+              fill="url(#${gradId})" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"
+            />
+            <path d="M 56 108 L 116 101" stroke="${accentColor}" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+          `;
+        case 'lambo':
+          return `
+            <path
+              d="M 38 122 L 54 101 L 122 90 L 178 66 L 258 67 L 318 83 L 372 92 L 380 112 L 375 125 L 343 127 C 340 93 284 93 281 127 L 137 127 C 134 93 78 93 75 127 Z"
+              fill="url(#${gradId})" stroke="rgba(255,255,255,0.25)" stroke-width="1.3"
+            />
+            <path d="M 165 69 L 254 70" stroke="${accentColor}" stroke-width="2.2" opacity="0.9" />
+          `;
+        case 'gtr':
+          return `
+            <path
+              d="M 40 123 L 48 101 L 116 91 L 166 72 L 256 71 L 326 83 L 372 95 L 377 124 L 343 127 C 340 93 284 93 281 127 L 137 127 C 134 93 78 93 75 127 Z"
+              fill="url(#${gradId})" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"
+            />
+            <path d="M 48 103 L 126 95" stroke="${accentColor}" stroke-width="2.2" opacity="0.9" />
+          `;
+        case 'gt-coupe':
+          return `
+            <path
+              d="M 42 123 L 52 103 L 128 91 L 184 70 L 266 72 L 328 88 L 373 99 L 377 124 L 343 127 C 340 93 284 93 281 127 L 137 127 C 134 93 78 93 75 127 Z"
+              fill="url(#${gradId})" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"
+            />
+            <path d="M 136 93 L 322 90" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+          `;
+        case 'corvette':
+          return `
+            <path
+              d="M 38 123 L 56 102 L 134 93 L 188 71 L 262 72 L 324 88 L 374 98 L 378 124 L 343 127 C 340 93 284 93 281 127 L 137 127 C 134 93 78 93 75 127 Z"
+              fill="url(#${gradId})" stroke="rgba(255,255,255,0.24)" stroke-width="1.2"
+            />
+            <path d="M 60 105 L 138 97" stroke="${accentColor}" stroke-width="2" opacity="0.85" />
+          `;
+        case 'hyper-ev':
+          return `
+            <path
+              d="M 36 123 L 54 102 L 132 92 L 186 67 L 268 68 L 332 86 L 376 100 L 379 124 L 343 127 C 340 93 284 93 281 127 L 137 127 C 134 93 78 93 75 127 Z"
+              fill="url(#${gradId})" stroke="rgba(255,255,255,0.26)" stroke-width="1.3"
+            />
+            <path d="M 52 104 L 368 102" stroke="${accentColor}" stroke-width="1.8" opacity="0.85" />
+          `;
+        default: // 'mid-engine' (296 GTB)
+          return `
+            <path
+              d="M 40 123 L 52 102 L 126 91 L 182 69 L 264 70 L 324 86 L 373 98 L 378 124 L 343 127 C 340 93 284 93 281 127 L 137 127 C 134 93 78 93 75 127 Z"
+              fill="url(#${gradId})" stroke="rgba(255,255,255,0.24)" stroke-width="1.2"
+            />
+            <path d="M 56 105 L 132 95" stroke="${accentColor}" stroke-width="2" opacity="0.85" />
+          `;
+      }
+    }
+
+    // שמשות ותא נוסעים
+    function renderCabinGlass(car, glassId) {
+      return `
+        <path
+          d="M 162 91 L 191 74 L 256 75 L 306 90 L 246 92 Z"
+          fill="url(#${glassId})"
+          stroke="rgba(255,255,255,0.28)"
+          stroke-width="1"
+        />
+        <line x1="226" y1="75" x2="221" y2="91" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
+      `;
+    }
+
+    // פנסים קדמיים ואחוריים
+    function renderHeadAndTailLights(car, accentColor, isEv) {
+      const frontGlow = isEv ? '#38bdf8' : '#fef08a';
+      return `
+        <!-- פנס קדמי -->
+        <path d="M 54 103 L 84 98 L 80 105 L 51 108 Z" fill="${frontGlow}" opacity="0.92" />
+        <path d="M 42 115 L 68 114 L 66 121 L 40 121 Z" fill="#090b0f" stroke="rgba(255,255,255,0.15)" stroke-width="0.8" />
+
+        <!-- פנס אחורי לד -->
+        <path d="M 352 96 L 374 99 L 373 105 L 350 102 Z" fill="#ff1e42" />
+        <line x1="345" y1="101" x2="373" y2="103" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" />
+      `;
+    }
+
+    // גלגל מפורט עם חישוק ספורטיבי וקליפר בלם
+    function renderWheel(cx, cy, radius, rimId, accentColor) {
+      const innerR = radius * 0.68;
+      const hubR = radius * 0.22;
+      return `
+        <g transform="translate(${cx}, ${cy})">
+          <!-- צמיג -->
+          <circle cx="0" cy="0" r="${radius}" fill="#07090d" stroke="#1e293b" stroke-width="2" />
+          <!-- דיסק וחישוק -->
+          <circle cx="0" cy="0" r="${innerR}" fill="url(#${rimId})" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" />
+          <!-- קליפר בלם ספורטיבי -->
+          <path d="M -11 -12 A 16 16 0 0 1 11 -12" fill="none" stroke="${accentColor}" stroke-width="3.2" stroke-linecap="round" />
+          <!-- חישורי Y ספורטיביים -->
+          <line x1="0" y1="${-innerR + 2}" x2="0" y2="${innerR - 2}" stroke="#cbd5e1" stroke-width="1.8" opacity="0.85" />
+          <line x1="${-innerR + 2}" y1="0" x2="${innerR - 2}" y2="0" stroke="#cbd5e1" stroke-width="1.8" opacity="0.85" />
+          <line x1="${-innerR * 0.7}" y1="${-innerR * 0.7}" x2="${innerR * 0.7}" y2="${innerR * 0.7}" stroke="#94a3b8" stroke-width="1.5" opacity="0.75" />
+          <line x1="${innerR * 0.7}" y1="${-innerR * 0.7}" x2="${-innerR * 0.7}" y2="${innerR * 0.7}" stroke="#94a3b8" stroke-width="1.5" opacity="0.75" />
+          <!-- מרכז גלגל -->
+          <circle cx="0" cy="0" r="${hubR}" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.2" />
+        </g>
+      `;
+    }
+
+    // עיצוב מספרים ומחירים בעברית
+    function formatIls(amount) {
+      return '₪' + Number(amount).toLocaleString('he-IL');
+    }
+
+    // החזרת הרכבים המסוננים והממוינים לפי המצב הנוכחי
+    function getFilteredAndSortedCars() {
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = SPORTS_CARS.filter((car) => {
+        const matchCategory = state.category === 'הכל' || car.category === state.category;
+        const searchableText = `${car.nameHe} ${car.brand} ${car.model} ${car.category} ${car.drivetrain}`.toLowerCase();
+        const matchSearch = !q || searchableText.includes(q);
+        return matchCategory && matchSearch;
+      });
+
+      return filtered.sort((a, b) => {
+        switch (state.sortBy) {
+          case 'accel-asc':
+            return a.accelSec - b.accelSec;
+          case 'price-desc':
+            return b.priceIls - a.priceIls;
+          case 'price-asc':
+            return a.priceIls - b.priceIls;
+          case 'hp-desc':
+          default:
+            return b.hp - a.hp;
+        }
+      });
+    }
+
+    // רינדור גריד הרכבים הראשי
+    function renderCarsGrid() {
+      const gridEl = document.getElementById('carsGrid');
+      const emptyEl = document.getElementById('emptyState');
+      const counterEl = document.getElementById('resultsCounter');
+
+      const cars = getFilteredAndSortedCars();
+      counterEl.textContent = `מציג ${cars.length} מתוך ${SPORTS_CARS.length} רכבים`;
+
+      if (cars.length === 0) {
+        gridEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      gridEl.innerHTML = cars.map((car) => {
+        const colorIdx = state.carColorSelections[car.id] ?? car.defaultColorIndex;
+        const activeColor = car.colors[colorIdx] || car.colors[0];
+        const isCompared = state.compareIds.includes(car.id);
+
+        return `
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between group">
+            <div>
+              <!-- שורת עליונה: קטגוריה וכפתור השוואה -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/5 text-gray-200 border border-white/10">
+                  ${car.category}
+                </span>
+
+                <label class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-xl border transition cursor-pointer ${
+                  isCompared
+                    ? 'bg-amber-500/20 border-amber-400/60 text-amber-300'
+                    : 'bg-obsidian/70 border-white/10 text-gray-300 hover:border-white/25 hover:text-white'
+                }">
+                  <input
+                    type="checkbox"
+                    class="sr-only compare-checkbox"
+                    data-car-id="${car.id}"
+                    ${isCompared ? 'checked' : ''}
+                  />
+                  <span class="w-4 h-4 rounded flex items-center justify-center border ${
+                    isCompared ? 'bg-amber-400 border-amber-400 text-obsidian' : 'border-gray-500'
+                  }">
+                    ${isCompared ? '✓' : ''}
+                  </span>
+                  <span>השווה</span>
+                </label>
+              </div>
+
+              <!-- שם הדגם והמותג -->
+              <div class="mb-2">
+                <h2 class="font-display font-extrabold text-xl text-white group-hover:text-rose-400 transition-colors">
+                  ${car.nameHe}
+                </h2>
+                <p class="text-xs text-gray-400 font-medium">${car.brand} • ${car.model}</p>
+              </div>
+
+              <!-- איור רכב אינטראקטיבי + בורר צבע מהיר -->
+              <div class="rounded-2xl bg-gradient-to-b from-steel/80 to-obsidian/90 border border-white/5 p-3 my-3 relative">
+                <div class="w-full h-40 sm:h-44 flex items-center justify-center">
+                  ${renderCarSVG(car, colorIdx, 'grid')}
+                </div>
+
+                <div class="flex items-center justify-between pt-2 mt-1 border-t border-white/5">
+                  <span class="text-[11px] text-gray-400 truncate">${activeColor.name}</span>
+                  <div class="flex items-center gap-1.5" title="החלפת צבע מרכב">
+                    ${car.colors.map((c, idx) => `
+                      <button
+                        type="button"
+                        data-car-id="${car.id}"
+                        data-color-idx="${idx}"
+                        aria-label="צבע ${c.name}"
+                        class="card-color-btn w-5 h-5 rounded-full border transition cursor-pointer ${
+                          idx === colorIdx ? 'border-white scale-110 ring-2 ring-rose-500/50' : 'border-white/25 opacity-75 hover:opacity-100'
+                        }"
+                        style="background-color: ${c.hex};"
+                      ></button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- נתונים טכניים מרכזיים בעברית -->
+              <div class="grid grid-cols-2 gap-2 text-xs my-3">
+                <div class="rounded-xl bg-obsidian/70 border border-white/5 p-2.5">
+                  <span class="text-gray-400 block">כוח סוס</span>
+                  <span class="font-extrabold text-sm text-white">${car.hp.toLocaleString('he-IL')} כ״ס</span>
+                </div>
+                <div class="rounded-xl bg-obsidian/70 border border-white/5 p-2.5">
+                  <span class="text-gray-400 block">0–100 קמ״ש</span>
+                  <span class="font-extrabold text-sm text-rose-400">${car.accelSec} שנ׳</span>
+                </div>
+                <div class="rounded-xl bg-obsidian/70 border border-white/5 p-2.5">
+                  <span class="text-gray-400 block">מהירות מרבית</span>
+                  <span class="font-extrabold text-sm text-white">${car.topSpeed} קמ״ש</span>
+                </div>
+                <div class="rounded-xl bg-obsidian/70 border border-white/5 p-2.5">
+                  <span class="text-gray-400 block">הנעה</span>
+                  <span class="font-bold text-xs text-amber-300 truncate block mt-0.5">${car.drivetrain}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- מחיר משוער וכפתור פתיחת מודאל פרטים -->
+            <div class="pt-3 mt-2 border-t border-white/10 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-gray-400">מחיר משוער</div>
+                <div class="font-display font-extrabold text-base sm:text-lg text-amber-400">${formatIls(car.priceIls)}</div>
+              </div>
+
+              <button
+                type="button"
+                data-inspect-id="${car.id}"
+                class="inspect-car-btn px-4 py-2.5 rounded-xl bg-white/10 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold border border-white/10 hover:border-rose-500 transition cursor-pointer"
+              >
+                פרטים ונסיעת מבחן
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      bindCardEvents();
+    }
+
+    // חיבור מאזיני אירועים לכרטיסים שנוצרו דינמית
+    function bindCardEvents() {
+      // מתג "השווה"
+      document.querySelectorAll('.compare-checkbox').forEach((checkbox) => {
+        checkbox.addEventListener('change', (e) => {
+          const carId = e.target.getAttribute('data-car-id');
+          toggleCompareCar(carId);
+        });
+      });
+
+      // כפתורי החלפת צבע מהירה בכרטיס
+      document.querySelectorAll('.card-color-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const carId = btn.getAttribute('data-car-id');
+          const colorIdx = Number(btn.getAttribute('data-color-idx'));
+          state.carColorSelections[carId] = colorIdx;
+          renderCarsGrid();
+        });
+      });
+
+      // פתיחת מודאל עיון מעמיק
+      document.querySelectorAll('.inspect-car-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const carId = btn.getAttribute('data-inspect-id');
+          openDetailModal(carId);
+        });
+      });
+    }
+
+    // הוספה או הסרה של רכב מרשימת ההשוואה (עד 3 רכבים)
+    function toggleCompareCar(carId) {
+      const idx = state.compareIds.indexOf(carId);
+      if (idx !== -1) {
+        state.compareIds.splice(idx, 1);
+      } else {
+        if (state.compareIds.length >= 3) {
+          // החלפת הרכב הוותיק ביותר אם נבחרו כבר 3
+          state.compareIds.shift();
+        }
+        state.compareIds.push(carId);
+      }
+
+      updateCompareUI();
+      renderCarsGrid();
+    }
+
+    // עדכון מונה השוואה וסרגל תחתון צף
+    function updateCompareUI() {
+      const badge = document.getElementById('compareCountBadge');
+      const floatingBar = document.getElementById('floatingCompareBar');
+      const floatingCount = document.getElementById('floatingBarCount');
+      const floatingNames = document.getElementById('floatingBarNames');
+
+      const count = state.compareIds.length;
+      badge.textContent = String(count);
+      floatingCount.textContent = String(count);
+
+      if (count === 0) {
+        floatingBar.classList.add('hidden');
+      } else {
+        floatingBar.classList.remove('hidden');
+        const names = state.compareIds
+          .map((id) => SPORTS_CARS.find((c) => c.id === id)?.nameHe)
+          .filter(Boolean)
+          .join(' • ');
+        floatingNames.textContent = names;
+      }
+    }
+
+    // פתיחת מודאל עיון מעמיק עבור רכב ספציפי
+    function openDetailModal(carId) {
+      const car = SPORTS_CARS.find((c) => c.id === carId);
+      if (!car) return;
+
+      state.activeModalCarId = car.id;
+      state.activeModalColorIndex = state.carColorSelections[car.id] ?? car.defaultColorIndex;
+
+      document.getElementById('modalCarCategory').textContent = car.category;
+      document.getElementById('modalCarTitle').textContent = `${car.nameHe} (${car.brand} ${car.model})`;
+      document.getElementById('modalCarDescription').textContent = car.description;
+      document.getElementById('modalSpecHp').textContent = `${car.hp.toLocaleString('he-IL')} כ״ס`;
+      document.getElementById('modalSpecAccel').textContent = `${car.accelSec} שנ׳`;
+      document.getElementById('modalSpecTopSpeed').textContent = `${car.topSpeed} קמ״ש`;
+      document.getElementById('modalSpecDrivetrain').textContent = car.drivetrain;
+      document.getElementById('modalSpecPrice').textContent = formatIls(car.priceIls);
+
+      // איפוס הודעת משוב בטופס נסיעת מבחן
+      const feedback = document.getElementById('testDriveFeedback');
+      feedback.classList.add('hidden');
+      feedback.textContent = '';
+
+      renderModalCarVisualAndSwatches(car);
+      renderTelemetryBars(car);
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // עדכון האיור ובורר הצבעים בתוך מודאל הפרטים
+    function renderModalCarVisualAndSwatches(car) {
+      const colorIdx = state.activeModalColorIndex;
+      const activeColor = car.colors[colorIdx] || car.colors[0];
+
+      document.getElementById('modalCarSvgContainer').innerHTML = renderCarSVG(car, colorIdx, 'modal');
+      document.getElementById('modalActiveColorName').textContent = activeColor.name;
+
+      const swatchesContainer = document.getElementById('modalColorSwatches');
+      swatchesContainer.innerHTML = car.colors.map((c, idx) => `
+        <button
+          type="button"
+          data-modal-color-idx="${idx}"
+          title="${c.name}"
+          class="modal-color-btn w-8 h-8 rounded-full border-2 transition cursor-pointer ${
+            idx === colorIdx ? 'border-white scale-110 ring-2 ring-rose-500' : 'border-white/25 opacity-75 hover:opacity-100'
+          }"
+          style="background-color: ${c.hex};"
+        ></button>
+      `).join('');
+
+      swatchesContainer.querySelectorAll('.modal-color-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextIdx = Number(btn.getAttribute('data-modal-color-idx'));
+          state.activeModalColorIndex = nextIdx;
+          state.carColorSelections[car.id] = nextIdx;
+          renderModalCarVisualAndSwatches(car);
+          renderCarsGrid();
+        });
+      });
+    }
+
+    // רינדור סרגלי טלמטריה וביצועים
+    function renderTelemetryBars(car) {
+      const metrics = [
+        { label: 'עוצמת מנוע ומומנט', val: car.telemetry.power, color: 'from-rose-600 to-amber-400' },
+        { label: 'דינמיקה ואחיזת מסלול', val: car.telemetry.handling, color: 'from-amber-500 to-yellow-300' },
+        { label: 'יעילות אווירודינמית', val: car.telemetry.aero, color: 'from-sky-500 to-indigo-400' },
+        { label: 'טכנולוגיה ובקרות נהיגה', val: car.telemetry.tech, color: 'from-emerald-500 to-teal-300' }
+      ];
+
+      document.getElementById('telemetryBars').innerHTML = metrics.map((m) => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span class="text-gray-300 font-medium">${m.label}</span>
+            <span class="font-extrabold text-white">${m.val}/100</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-obsidian overflow-hidden border border-white/5">
+            <div class="h-full rounded-full bg-gradient-to-l ${m.color} transition-all duration-500" style="width: ${m.val}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // סגירת מודאל פרטים
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      state.activeModalCarId = null;
+      if (document.getElementById('compareModal').classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    // פתיחת מודאל השוואה צד-לצד
+    function openCompareModal() {
+      const bodyEl = document.getElementById('compareModalBody');
+      const selectedCars = state.compareIds
+        .map((id) => SPORTS_CARS.find((c) => c.id === id))
+        .filter(Boolean);
+
+      if (selectedCars.length < 2) {
+        bodyEl.innerHTML = `
+          <div class="rounded-2xl bg-steel/60 border border-white/10 p-8 sm:p-12 text-center space-y-4">
+            <h3 class="font-display font-bold text-xl text-white">בחרו לפחות 2 רכבים להשוואה</h3>
+            <p class="text-sm text-gray-400 max-w-md mx-auto">
+              סמנו את האפשרות „השווה“ על גבי כרטיסי הרכבים בגלריה (עד 3 רכבים במקביל) כדי להציג טבלת השוואה מפורטת.
+            </p>
+            <button
+              type="button"
+              id="emptyCompareCloseBtn"
+              class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold transition cursor-pointer"
+            >
+              חזרה לגלריה
+            </button>
+          </div>
+        `;
+        const closeBtn = document.getElementById('emptyCompareCloseBtn');
+        if (closeBtn) closeBtn.addEventListener('click', closeCompareModal);
+      } else {
+        // איתור הערך הטוב ביותר בכל מדד להדגשה
+        const maxHp = Math.max(...selectedCars.map((c) => c.hp));
+        const minAccel = Math.min(...selectedCars.map((c) => c.accelSec));
+        const maxSpeed = Math.max(...selectedCars.map((c) => c.topSpeed));
+
+        bodyEl.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse min-w-[600px]">
+              <thead>
+                <tr class="border-b border-white/15">
+                  <th class="py-3 px-4 text-xs sm:text-sm font-bold text-gray-400 w-40">מאפיין / מדד</th>
+                  ${selectedCars.map((car) => {
+                    const colorIdx = state.carColorSelections[car.id] ?? car.defaultColorIndex;
+                    return `
+                      <th class="py-3 px-4 align-top">
+                        <div class="rounded-2xl bg-steel/90 border border-white/10 p-3 space-y-2">
+                          <div class="h-28 flex items-center justify-center">
+                            ${renderCarSVG(car, colorIdx, 'cmp')}
+                          </div>
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-extrabold text-base text-white">${car.nameHe}</span>
+                            <button
+                              type="button"
+                              data-remove-cmp="${car.id}"
+                              class="remove-cmp-btn text-xs px-2 py-0.5 rounded-lg bg-white/5 hover:bg-rose-600 text-gray-300 hover:text-white transition cursor-pointer"
+                              title="הסר מההשוואה"
+                            >
+                              הסר
+                            </button>
+                          </div>
+                          <div class="text-xs text-rose-400 font-semibold">${car.category}</div>
+                        </div>
+                      </th>
+                    `;
+                  }).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-sm">
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-gray-300">כוח סוס</td>
+                  ${selectedCars.map((c) => `
+                    <td class="py-3.5 px-4 font-extrabold ${c.hp === maxHp ? 'text-amber-400' : 'text-white'}">
+                      ${c.hp.toLocaleString('he-IL')} כ״ס ${c.hp === maxHp ? '★' : ''}
+                    </td>
+                  `).join('')}
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-gray-300">תאוצה 0–100 קמ״ש</td>
+                  ${selectedCars.map((c) => `
+                    <td class="py-3.5 px-4 font-extrabold ${c.accelSec === minAccel ? 'text-rose-400' : 'text-white'}">
+                      ${c.accelSec} שנ׳ ${c.accelSec === minAccel ? '★' : ''}
+                    </td>
+                  `).join('')}
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-gray-300">מהירות מרבית</td>
+                  ${selectedCars.map((c) => `
+                    <td class="py-3.5 px-4 font-extrabold ${c.topSpeed === maxSpeed ? 'text-amber-400' : 'text-white'}">
+                      ${c.topSpeed} קמ״ש ${c.topSpeed === maxSpeed ? '★' : ''}
+                    </td>
+                  `).join('')}
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-gray-300">מערכת הנעה</td>
+                  ${selectedCars.map((c) => `
+                    <td class="py-3.5 px-4 text-gray-200 font-medium">${c.drivetrain}</td>
+                  `).join('')}
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-bold text-gray-300">מחיר משוער</td>
+                  ${selectedCars.map((c) => `
+                    <td class="py-3.5 px-4 font-display font-extrabold text-amber-400">${formatIls(c.priceIls)}</td>
+                  `).join('')}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        bodyEl.querySelectorAll('.remove-cmp-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const removeId = btn.getAttribute('data-remove-cmp');
+            toggleCompareCar(removeId);
+            openCompareModal();
+          });
+        });
+      }
+
+      document.getElementById('compareModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // סגירת מודאל השוואה
+    function closeCompareModal() {
+      document.getElementById('compareModal').classList.add('hidden');
+      if (document.getElementById('detailModal').classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    // עדכון רכב התצוגה ב-Hero
+    function renderHeroCar() {
+      const car = SPORTS_CARS[state.heroCarIndex % SPORTS_CARS.length];
+      const colorIdx = state.carColorSelections[car.id] ?? car.defaultColorIndex;
+
+      document.getElementById('heroCarTitle').textContent = car.nameHe;
+      document.getElementById('heroCarSvgContainer').innerHTML = renderCarSVG(car, colorIdx, 'hero');
+      document.getElementById('heroCarSpec').textContent = `${car.hp.toLocaleString('he-IL')} כ״ס • 0–100 ב-${car.accelSec} שנ׳`;
+      document.getElementById('heroCarPrice').textContent = formatIls(car.priceIls);
+
+      document.getElementById('heroInspectBtn').onclick = () => openDetailModal(car.id);
+    }
+
+    // אתחול כלל מאזיני האירועים של העמוד
+    function initEventListeners() {
+      // סינון לפי קטגוריה
+      document.querySelectorAll('.category-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const selectedCat = pill.getAttribute('data-category');
+          state.category = selectedCat;
+
+          document.querySelectorAll('.category-pill').forEach((p) => {
+            const isActive = p.getAttribute('data-category') === selectedCat;
+            p.classList.toggle('active', isActive);
+            if (isActive) {
+              p.className = 'category-pill active shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-rose-600 text-white shadow-md shadow-rose-950/60';
+            } else {
+              p.className = 'category-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-steel text-gray-300 hover:bg-white/10 hover:text-white border border-white/10';
+            }
+          });
+
+          renderCarsGrid();
+        });
+      });
+
+      // חיפוש חי לפי דגם או יצרן
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.search.trim());
+        renderCarsGrid();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.search = '';
+        clearSearchBtn.classList.add('hidden');
+        renderCarsGrid();
+      });
+
+      // איפוס מסננים ממצב ריק
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.category = 'הכל';
+        state.search = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+
+        document.querySelectorAll('.category-pill').forEach((p) => {
+          const isAll = p.getAttribute('data-category') === 'הכל';
+          p.className = isAll
+            ? 'category-pill active shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-rose-600 text-white shadow-md shadow-rose-950/60'
+            : 'category-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-steel text-gray-300 hover:bg-white/10 hover:text-white border border-white/10';
+        });
+
+        renderCarsGrid();
+      });
+
+      // מיון תוצאות
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderCarsGrid();
+      });
+
+      // פתיחה וסגירה של מודאל השוואה
+      document.getElementById('openCompareBtn').addEventListener('click', openCompareModal);
+      document.getElementById('floatingCompareOpenBtn').addEventListener('click', openCompareModal);
+      document.getElementById('closeCompareModalBtn').addEventListener('click', closeCompareModal);
+
+      document.getElementById('clearCompareBtn').addEventListener('click', () => {
+        state.compareIds = [];
+        updateCompareUI();
+        renderCarsGrid();
+      });
+
+      // סגירת מודאל פרטים
+      document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
+
+      // סגירת מודאלים בלחיצה על הרקע הכהה
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeDetailModal();
+      });
+      document.getElementById('compareModal').addEventListener('click', (e) => {
+        if (e.target.id === 'compareModal') closeCompareModal();
+      });
+
+      // סגירה באמצעות מקש Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDetailModal();
+          closeCompareModal();
+        }
+      });
+
+      // טיפול בשליחת טופס נסיעת מבחן / פנייה (ללא alert/confirm)
+      document.getElementById('testDriveForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('tdName');
+        const phoneInput = document.getElementById('tdPhone');
+        const feedbackEl = document.getElementById('testDriveFeedback');
+
+        const nameVal = nameInput.value.trim();
+        const phoneVal = phoneInput.value.trim();
+
+        feedbackEl.classList.remove('hidden');
+
+        if (!nameVal || phoneVal.length < 7) {
+          feedbackEl.className = 'text-xs sm:text-sm font-semibold rounded-xl px-3.5 py-2 bg-rose-500/15 text-rose-300 border border-rose-500/35';
+          feedbackEl.textContent = 'נא להזין שם מלא ומספר טלפון תקין כדי שנוכל ליצור קשר.';
+          return;
+        }
+
+        const car = SPORTS_CARS.find((c) => c.id === state.activeModalCarId);
+        const carLabel = car ? car.nameHe : 'הדגם הנבחר';
+
+        feedbackEl.className = 'text-xs sm:text-sm font-semibold rounded-xl px-3.5 py-2 bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+        feedbackEl.textContent = `תודה ${nameVal}! בקשתך לנסיעת מבחן עבור ${carLabel} התקבלה בהצלחה (מספר פנייה #EM-${Math.floor(1000 + Math.random() * 9000)}).`;
+
+        e.target.reset();
+      });
+
+      // החלפה מחזורית של רכב הפתיחה ב-Hero כל 6 שניות
+      setInterval(() => {
+        state.heroCarIndex = (state.heroCarIndex + 1) % SPORTS_CARS.length;
+        renderHeroCar();
+      }, 6000);
+    }
+
+    // הפעלת האפליקציה לאחר טעינת העמוד
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        initEventListeners();
+        renderHeroCar();
+        renderCarsGrid();
+        updateCompareUI();
+      } catch (err) {
+        console.error('שגיאה באתחול אפוס מוטורס:', err);
+      }
+    });
+  </script>
+</body>
+</html>
